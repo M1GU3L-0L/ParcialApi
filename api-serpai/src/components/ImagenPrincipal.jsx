@@ -1,7 +1,7 @@
 import Boton from "./ui/Boton.jsx";
 
 function ImagenPrincipal({arregloProductos, indexProducto, setIndexProducto, loading}) {
-    const productoActual = arregloProductos[indexProducto];  // Safe access
+    const productoActual = arregloProductos[indexProducto];  
 
     const Anterior = () => {
         if (indexProducto > 0) { 
@@ -25,7 +25,7 @@ function ImagenPrincipal({arregloProductos, indexProducto, setIndexProducto, loa
     return ( 
         <>
             <a className="ImagenPrincipal" target="_blank" rel="noopener noreferrer"
-               href={productoActual.link}  // Link al producto
+               href={productoActual.link}  
             >
                 <img 
                     src={productoActual.thumbnail || 'https://via.placeholder.com/400x300?text=No+Imagen'} 

@@ -16,7 +16,7 @@ app.get("/api/amazon/search", async (req, res) => {  // Cambia ruta + params
             amazon_domain: "amazon.com",  // O amazon.com.mx
             api_key: process.env.API_KEY
         });
-        res.json(response);  // Envía full response, no solo organic_results
+        res.json(response.organic_results);  // Envía full response, no solo organic_results
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Error SerpApi: " + error.message });
