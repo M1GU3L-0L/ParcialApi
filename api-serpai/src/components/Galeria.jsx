@@ -1,19 +1,19 @@
 import Boton from "./ui/Boton.jsx";
-function Galeria({arregloImagenes,  setIndexImagen, pagina, setPagina}) {
+function Galeria({arregloProductos,  setIndexProducto, pagina, setPagina}) {
 
     const tamañoGaleria = 9;
-    const totalPaginas = Math.ceil(arregloImagenes.length / tamañoGaleria);
+    const totalPaginas = Math.ceil(arregloProductos.length / tamañoGaleria);
     const indexInitial = (pagina - 1) * tamañoGaleria;
-    const indexFinal = Math.min(indexInitial + tamañoGaleria, arregloImagenes.length-1);
-    const imagenesMostradas = arregloImagenes.slice(indexInitial, indexFinal );
-    if (arregloImagenes.length === 0) {
+    const indexFinal = Math.min(indexInitial + tamañoGaleria, arregloProductos.length-1);
+    const productosMostrados = arregloProductos.slice(indexInitial, indexFinal );
+    if (arregloProductos.length === 0) {
         return null;
     }
     return (
         <>
             <div className="Galeria">
-                {imagenesMostradas.map((imagen, index) => (
-                    <img key={index} src={imagen.thumbnail} alt={`${imagen.title}`} onClick={() => setIndexImagen(indexInitial + index)} />
+                {productosMostrados.map((producto, index) => (
+                    <img key={index} src={producto.thumbnail} alt={`${producto.title}`} onClick={() => setIndexProducto(indexInitial + index)} />
                 ))}
             </div>
             <div className="Paginacion">
