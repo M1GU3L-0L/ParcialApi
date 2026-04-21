@@ -1,36 +1,43 @@
-import Input from "./ui/Input.jsx"
-import Boton from "./ui/Boton.jsx"
+import Input from "./ui/Input.jsx";
+import Boton from "./ui/Boton.jsx";
 
-function Header({
-  palabra, 
-  setPalabra, 
-  onBuscar,  // Nueva prop desde App
-  loading    // Nueva prop
-}) {
+function Header({ palabra, setPalabra, onBuscar, loading }) {
+
   const ModificarPalabra = (e) => {
-    setPalabra(e.target.value)
-  }  
+    setPalabra(e.target.value);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !loading && palabra.trim()) {
+      onBuscar();
+    }
+  };
 
   const propsInput = {
-    placeholder: "Buscar productos",
+    placeholder: "Buscar productos...",
     onChange: ModificarPalabra,
+    onKeyDown: handleKeyDown,
     type: "text",
-    disabled: loading  
-  }
-  
+    value: palabra,
+    disabled: loading
+  };
+
   const propsBoton = {
-    onClick: onBuscar,  
-    texto: loading ? "Buscando..." : "Buscar",  
-    disabled: loading || !palabra.trim()  // 
-  }
+    onClick: onBuscar,
+    texto: loading ? "Buscando..." : "Buscar",
+    disabled: loading || !palabra.trim()
+  };
 
   return (
-    <div className="Header">
-      <h1>Parcial Serpai - consumo de Amazon</h1>
-      <Input {...propsInput} />
-      <Boton {...propsBoton} />
+    <div className="header">
+      <h1 className="logo">SerpAmazon</h1>
+
+      <div className="search-container">
+        <Input {...propsInput} />
+        <Boton {...propsBoton} />
+      </div>
     </div>
-  )
+  );
 }
 
 export default Header;

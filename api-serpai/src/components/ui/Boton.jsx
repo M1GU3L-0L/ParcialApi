@@ -1,6 +1,9 @@
-function Boton({texto, onClick}) {
-    return (
-        <button onClick={onClick}>{texto}</button>
-    );
-}   
+function Boton({ onClick, texto, disabled }) {
+  return (
+    <button className="btn-search" onClick={onClick} disabled={disabled}>
+      {texto}
+    </button>
+  );
+}
+
 export default Boton;

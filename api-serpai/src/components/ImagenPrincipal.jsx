@@ -1,46 +1,38 @@
-import Boton from "./ui/Boton.jsx";
-
-function ImagenPrincipal({arregloProductos, indexProducto, setIndexProducto, loading}) {
-    const productoActual = arregloProductos[indexProducto];  
-
-    const Anterior = () => {
-        if (indexProducto > 0) { 
-            setIndexProducto(indexProducto - 1);
-        } else {
-            setIndexProducto(arregloProductos.length - 1);
-        }
-    };
-    const Siguiente = () => {
-        if (indexProducto < arregloProductos.length - 1) {
-            setIndexProducto(indexProducto + 1);
-        } else {
-            setIndexProducto(0);
-        }
-    };
-
-    if (loading) return <p>Cargando productos...</p>;
-    if (!arregloProductos.length) return <p>No se han encontrado productos</p>;
-    if (!productoActual) return <p>Producto no disponible</p>;
-
-    return ( 
-        <>
-            <a className="ImagenPrincipal" target="_blank" rel="noopener noreferrer"
-               href={productoActual.link}  
-            >
-                <img 
-                    src={productoActual.thumbnail || 'https://via.placeholder.com/400x300?text=No+Imagen'} 
-                    alt={productoActual.title || 'Producto'} 
-                />
-            </a>
-            <div className="infoImagen">
-                <span>{productoActual.title}</span>
-                <span>{productoActual.price}</span> 
-                <h3>{productoActual.title}</h3>
-            </div>
-            <Boton onClick={Anterior} texto="Anterior" />
-            <Boton onClick={Siguiente} texto="Siguiente" />  {/* Fix: texto */}
-        </>
+function ImagenPrincipal({ producto, }) {
+  if (!producto) {
+    return (
+      <div className="detalle">
+        <p>Busca un producto...</p>
+      </div>
     );
+  }
+
+  return (
+    <div className="detalle">
+      
+      {/* 🔥 CLICK → AMAZON */}
+      <a 
+        href={producto.link} 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <img src={producto.thumbnail} alt={producto.title} />
+      </a>
+
+      {/* INFO */}
+      <p className="categoria">Producto</p>
+
+      <h2>{producto.title}</h2>
+
+      <p className="price">
+        {producto.price || "Sin precio"}
+      </p>
+
+      <p className="rating">
+        ⭐ {producto.rating || "N/A"}
+      </p>
+    </div>
+  );
 }
 
 export default ImagenPrincipal;

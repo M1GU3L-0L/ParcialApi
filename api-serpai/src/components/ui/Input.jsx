@@ -1,6 +1,5 @@
-function Input({type, onChange, placeholder}) {
-    return (
-        <input type={type} onChange={onChange} placeholder={placeholder} />
-    );
+function Input(props) {
+  return <input className="input" {...props} />;
 }
+
 export default Input;

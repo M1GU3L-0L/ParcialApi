@@ -1,53 +1,63 @@
-import { useState } from 'react'
-import Header from './components/Header.jsx'
-import ImagenPrincipial from './components/ImagenPrincipal.jsx'
-import Galeria from './components/Galeria.jsx'
-import './App.css'
+import { useState } from "react";
+import Header from "./components/Header";
+import Galeria from "./components/Galeria";
+import ImagenPrincipal from "./components/ImagenPrincipal";
+import "./App.css";
 
 function App() {
-  const [arregloProductos, setArregloProductos] = useState([])
-  const [pagina, setPagina] = useState(1)
-  const [palabra, setPalabra] = useState("")
-  const [indexProducto, setIndexProducto] = useState(0)
-  const [loading, setLoading] = useState(false)
+  const [productos, setProductos] = useState([]);
+  const [palabra, setPalabra] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [indexProducto, setIndexProducto] = useState(0);
+  const [pagina, setPagina] = useState(1);
 
-  const buscarProductos = async (query, page) => {
-    setLoading(true);
+  const buscar = async () => {
     try {
-      const params = new URLSearchParams({ palabra: query, pagina: page });
-      const response = await fetch(`http://localhost:3001/api/amazon/search?${params}`);
-      if (!response.ok) throw new Error(`Error ${response.status}`);
-      const data = await response.json();
-      setArregloProductos(data || []);
+      setLoading(true);
+
+      const res = await fetch(
+        `http://localhost:3001/api/amazon/search?palabra=${palabra}`
+      );
+
+      const data = await res.json();
+
+      console.log("DATA:", data);
+
+      setProductos(Array.isArray(data) ? data : []);
+      setIndexProducto(0);
+      setPagina(1);
+
     } catch (error) {
-      console.error('Error:', error);
-      setArregloProductos([]);
+      console.error(error);
+      setProductos([]);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
-  const handleBuscar = () => {
-    if (!palabra.trim()) return;
-    setPagina(1);
-    buscarProductos(palabra, 1);
-  };
-
-  const propsGeneral = {
-    palabra, setPalabra, arregloProductos, setArregloProductos,
-    pagina, setPagina, indexProducto, setIndexProducto,
-    loading,
-    onBuscar: handleBuscar  // Header la usa
-  }
+  const productoSeleccionado = productos[indexProducto];
 
   return (
-    <>
-      <Header {...propsGeneral} />
-      <div className="Resultados">
-        <ImagenPrincipial {...propsGeneral} />
-        <Galeria {...propsGeneral} />
+    <div className="app">
+      <Header
+        palabra={palabra}
+        setPalabra={setPalabra}
+        onBuscar={buscar}
+        loading={loading}
+      />
+
+      <div className="contenido">
+        <ImagenPrincipal producto={productoSeleccionado} />
+
+        <Galeria
+          arregloProductos={productos}
+          setIndexProducto={setIndexProducto}
+          pagina={pagina}
+          setPagina={setPagina}
+        />
       </div>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
